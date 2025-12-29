@@ -1,0 +1,24 @@
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.theme-toggle:hover {
+    background: var(--bg-tertiary);
+}
+
+.theme-icon {
+    font-size: 1.25rem;
+    opacity: 0.3;
+    transition: opacity var(--transition-fast);
+}
+
+.theme-icon.active {
+    opacity: 1;
+}

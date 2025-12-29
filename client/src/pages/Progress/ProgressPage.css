@@ -1,0 +1,402 @@
+/* ===========================================
+   PROGRESS PAGE - Dashboard & Achievements
+   =========================================== */
+
+.progress-page {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+}
+
+/* Streak Section */
+.streak-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.streak-card {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    color: white;
+    padding: 2rem;
+}
+
+.streak-content {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.streak-flame {
+    font-size: 4rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.streak-number {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.streak-label {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.streak-message {
+    margin-top: 0.5rem;
+    opacity: 0.85;
+    font-size: 1rem;
+}
+
+.streak-stats {
+    display: flex;
+    gap: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.streak-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.streak-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.streak-stat-label {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Quick Stats Card */
+.quick-stats-card {
+    padding: 1.5rem;
+}
+
+.quick-stats-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+
+.quick-stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.quick-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+}
+
+.quick-stat-icon {
+    font-size: 2rem;
+}
+
+.quick-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.quick-stat-label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-left: auto;
+}
+
+/* Chart Card */
+.chart-card {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.chart-header h2 {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.chart-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.chart-link:hover {
+    text-decoration: underline;
+}
+
+.chart-container {
+    display: flex;
+    gap: 1rem;
+    height: 200px;
+}
+
+.chart-y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    padding: 0.5rem 0;
+}
+
+.chart-bars {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding-bottom: 2rem;
+    position: relative;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.chart-bar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    flex: 1;
+}
+
+.chart-bar {
+    width: 100%;
+    max-width: 40px;
+    min-height: 4px;
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.chart-bar:hover {
+    transform: scaleY(1.05);
+    filter: brightness(1.1);
+}
+
+.bar-value {
+    position: absolute;
+    top: -20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.chart-bar:hover .bar-value {
+    opacity: 1;
+}
+
+.chart-date {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    white-space: nowrap;
+    transform: rotate(-45deg);
+    transform-origin: top left;
+    position: absolute;
+    bottom: -25px;
+}
+
+.chart-empty {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+}
+
+.chart-empty .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.cta-button:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+/* Achievements Card */
+.achievements-card {
+    padding: 1.5rem;
+}
+
+.achievements-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.achievements-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.achievement-badge {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.achievement-badge.unlocked {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.15));
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.achievement-badge.locked {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    opacity: 0.6;
+}
+
+.achievement-icon {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    border-radius: 50%;
+}
+
+.achievement-badge.unlocked .achievement-icon {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.achievement-info h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem 0;
+}
+
+.achievement-info p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.achievement-date {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--success);
+    margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .progress-page {
+        padding: 1.5rem;
+    }
+
+    .streak-section {
+        grid-template-columns: 1fr;
+    }
+
+    .streak-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .streak-stats {
+        justify-content: center;
+    }
+
+    .chart-container {
+        height: 180px;
+    }
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dark Mode */
+[data-theme="dark"] .streak-card {
+    background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
+}
+
+[data-theme="dark"] .quick-stat-item {
+    background: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .chart-bars {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .achievement-badge.unlocked {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(16, 185, 129, 0.2));
+}
+
+[data-theme="dark"] .achievement-icon {
+    background: var(--bg-tertiary);
+}

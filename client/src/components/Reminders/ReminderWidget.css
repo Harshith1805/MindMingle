@@ -1,0 +1,207 @@
+.reminder-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.reminder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reminder-header h2 {
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* Reminder List */
+.reminder-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.reminder-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    transition: opacity var(--transition-fast);
+}
+
+.reminder-item.inactive {
+    opacity: 0.5;
+}
+
+.reminder-icon {
+    font-size: 1.25rem;
+}
+
+.reminder-title {
+    flex: 1;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.reminder-time {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.reminder-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.reminder-meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Toggle button */
+.reminder-toggle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    background: transparent;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.reminder-toggle.active {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.reminder-toggle.active::after {
+    content: '✓';
+    color: white;
+    font-size: 0.75rem;
+}
+
+/* Delete button */
+.reminder-delete {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.reminder-delete:hover {
+    background: var(--error);
+    color: white;
+}
+
+/* Inline form */
+.reminder-form-inline {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.reminder-form-inline input,
+.reminder-form-inline select {
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.875rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.reminder-form-inline input[type="text"] {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Overlay form (for compact mode) */
+.reminder-form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.reminder-form {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 400px;
+}
+
+.reminder-form h3 {
+    margin: 0 0 1rem 0;
+    color: var(--text-primary);
+}
+
+.reminder-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.reminder-form label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.reminder-form input,
+.reminder-form select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 1rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.reminder-form input:focus,
+.reminder-form select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/* Compact mode adjustments */
+.reminder-widget.compact .reminder-list {
+    margin-bottom: 0.5rem;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    padding: 1rem;
+}
